@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Грунт: аренда строительной техники в Новосибирске</title>
+<meta name="description" content="Экскаваторы, самосвалы, краны и подъёмники с машинистом. От 1 900 ₽ за час, подача по Новосибирску от 2 часов.">
+<meta name="theme-color" content="#BCD3DC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFAE00'/%3E%3Cpath d='M0 40q16-8 32 0t32 0v24H0z' fill='%232A1D16'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/DelaGothicOne-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/DelaGothicOne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/dig/00.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#park">Перейти к технике</a>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero">Грунт</a>
+  <nav aria-label="Разделы">
+    <a href="#park">Техника</a>
+    <a href="#price">Цены</a>
+    <a href="#terms">Условия</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <a class="top-phone" data-phone></a>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="stage" id="stage">
+      <canvas id="dig" role="img" aria-label="Жёлтый гусеничный экскаватор копает котлован"></canvas>
+      <div class="hero-text">
+        <h1>Техника на&nbsp;объект за&nbsp;2&nbsp;часа</h1>
+        <p>Экскаваторы, самосвалы, краны и&nbsp;подъёмники с&nbsp;машинистом. Новосибирск и&nbsp;область.</p>
+        <div class="acts">
+          <a class="btn dark" href="#order">Заказать технику</a>
+          <a class="btn line" data-phone></a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>от 1 900 ₽</dt><dd>за час, с машинистом и&nbsp;топливом</dd></div>
+        <div><dt>24 / 7</dt><dd>диспетчер на&nbsp;связи</dd></div>
+        <div><dt>от 4 часов</dt><dd>минимальный заказ</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="park" id="park">
+    <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V38C1290 84 1130 12 930 40S560 92 380 52 110 24 0 58Z"/></svg>
+    <div class="park-body">
+      <div class="pick">
+        <h2>Что нужно сделать?</h2>
+        <div class="tasks" id="tasks" role="tablist" aria-label="Задача"></div>
+      </div>
+      <div class="show" id="show" role="tabpanel" aria-live="polite">
+        <div class="pic"><img id="mImg" alt="" width="1900" height="1444"></div>
+        <div class="info">
+          <div class="info-main"><h3 id="mName"></h3><p id="mText"></p></div>
+          <dl id="mSpecs"></dl>
+          <div class="info-buy"><p class="cost"><b id="mHour"></b> за час</p><a class="btn dark" href="#order" id="mBook">Заказать эту машину</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="price" id="price">
+    <div class="price-in">
+      <div class="price-list">
+        <h2>Цена с&nbsp;машинистом и&nbsp;топливом</h2>
+        <table>
+          <thead><tr><th scope="col">Техника</th><th scope="col">Час</th><th scope="col">Смена 8 часов</th><th scope="col">Заказ от</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="small">Цены показаны для примера. Нажмите на строку, и расчёт обновится.</p>
+      </div>
+      <form class="calc" id="calc">
+        <h3>Посчитать заказ</h3>
+        <label>Машина<select id="cM"></select></label>
+        <div class="row"><span id="cHl">Часов работы</span>
+          <div class="step" role="group" aria-labelledby="cHl"><button type="button" id="hMinus" aria-label="Меньше часов">−</button><output id="cH"></output><button type="button" id="hPlus" aria-label="Больше часов">+</button></div></div>
+        <label class="range"><span>До объекта <b id="cKmT"></b></span><input type="range" id="cKm" min="5" max="150" step="5" value="20"></label>
+        <dl class="sum"><div><dt>Работа</dt><dd id="sW"></dd></div><div><dt>Подача машины</dt><dd id="sD"></dd></div><div class="total"><dt>Итого</dt><dd id="sT"></dd></div></dl>
+        <a class="btn dark wide" href="#order" id="cGo">Заказать с этим расчётом</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="terms" id="terms">
+    <img class="terms-pic" src="img/fleet/crane.webp" alt="Автокран с поднятой стрелой" loading="lazy" width="1900" height="1444">
+    <div class="terms-text">
+      <h2>На объекте цена не&nbsp;вырастет</h2>
+      <p class="lead">Всё, за что придётся платить, назовём до&nbsp;выезда и&nbsp;запишем в&nbsp;договор.</p>
+      <div class="cols">
+        <div><h3>Уже в цене</h3><ul class="yes"><li>Машинист с удостоверением</li><li>Топливо на всю смену</li><li>Обед машиниста не считаем</li><li>Замена, если машина сломалась</li></ul></div>
+        <div><h3>Отдельно</h3><ul class="no"><li>Подача на объект, от 5 000 ₽</li><li>Гидромолот или бур</li><li>Работа ночью, плюс 20%</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Спрашивают перед заказом</h2>
+    <div id="faqList"></div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="call">
+      <h2>Позвоните, так быстрее</h2>
+      <a class="huge" data-phone></a>
+      <p>Диспетчер отвечает круглосуточно. Скажите, что нужно сделать и&nbsp;где, а&nbsp;он назовёт машину, цену и&nbsp;время.</p>
+    </div>
+    <div class="paper">
+      <form id="form" novalidate>
+        <h3>Или оставьте заявку</h3>
+        <div class="g2">
+          <label>Имя<input name="name" autocomplete="given-name"></label>
+          <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+          <label>Техника<select name="machine" id="fM"></select></label>
+          <label>Когда нужна<input name="date" type="date"></label>
+        </div>
+        <label>Где работать<input name="place" autocomplete="street-address" placeholder="Адрес или посёлок"></label>
+        <p class="with" id="with" hidden></p>
+        <label class="check"><input type="checkbox" name="agree"><span>Согласен на обработку имени и телефона для связи по заявке</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn dark wide" type="submit">Отправить заявку</button>
+      </form>
+      <div id="done" hidden tabindex="-1">
+        <h3>Заявка собрана</h3>
+        <p id="doneT"></p>
+        <a class="btn dark wide" id="tg" target="_blank" rel="noopener">Отправить в Telegram</a>
+        <button class="back" type="button" id="again">Изменить заявку</button>
+        <p class="small" id="doneNote">На рабочем сайте заявку получит диспетчер.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="road"><img id="truck" src="img/fleet/dumper.webp" alt="" loading="lazy" width="1900" height="1444"></div>
+  <div class="foot-in">
+    <a class="logo" href="#hero">Грунт</a>
+    <p>Аренда строительной техники<br>Новосибирск и область, круглосуточно</p>
+    <p class="small">Демо-версия сайта. Компания, цены и номер телефона вымышлены.</p>
+  </div>
+</footer>
+
+<div class="bar"><a data-tel>Позвонить</a><a href="#order">Заказать</a></div>
+
+<script src="data.js"></script>
+<script src="dig-path.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
